@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello Kushmandi — Advertising Pricing</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&family=Baloo+Da+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a7c4f;
+    --green-light: #e8f5ee;
+    --green-mid: #2fa86a;
+    --gold: #e8a020;
+    --gold-light: #fff8ec;
+    --red: #c0392b;
+    --dark: #1a2a22;
+    --text: #2d3a32;
+    --muted: #6b7c72;
+    --white: #ffffff;
+    --border: #c8ddd2;
+    --bg: #f4faf7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Baloo Da 2', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0d5c38 0%, #1a7c4f 50%, #2fa86a 100%);
+    padding: 36px 24px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -50px; left: -30px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    font-family: 'Baloo Da 2', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .header h1 span { color: #7de8b0; }
+  .header p {
+    font-family: 'Tiro Bangla', serif;
+    color: rgba(255,255,255,0.82);
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+  .header-stats {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .stat-chip {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 12px;
+    padding: 8px 16px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .stat-chip span { font-size: 18px; font-weight: 800; display: block; }
+
+  /* INTRO NOTE */
+  .intro {
+    background: var(--gold-light);
+    border-left: 4px solid var(--gold);
+    margin: 20px 16px;
+    padding: 14px 16px;
+    border-radius: 0 10px 10px 0;
+    font-family: 'Tiro Bangla', serif;
+    font-size: 14px;
+    color: #5a3e00;
+    line-height: 1.7;
+  }
+  .intro strong { color: #b87c00; }
+
+  /* SECTION TITLE */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 22px 16px 10px;
+  }
+  .section-title .icon {
+    width: 36px; height: 36px;
+    background: var(--green);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .section-title h2 {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--dark);
+  }
+  .section-title p {
+    font-family: 'Tiro Bangla', serif;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  /* CARDS */
+  .cards {
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    border: 1.5px solid var(--border);
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(26,124,79,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(26,124,79,0.12);
+  }
+
+  .card-header {
+    padding: 14px 16px 12px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--green-light);
+  }
+  .card-header.gold { border-bottom-color: #fdeec8; }
+
+  .plan-name {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--dark);
+  }
+  .plan-sub {
+    font-family: 'Tiro Bangla', serif;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .price-tag {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .price-tag .amount {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--green);
+    line-height: 1;
+  }
+  .price-tag .amount.gold { color: var(--gold); }
+  .price-tag .per {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .price-tag .old-price {
+    font-size: 12px;
+    color: #aaa;
+    text-decoration: line-through;
+    display: block;
+    margin-bottom: 1px;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-top: 4px;
+  }
+  .badge.green { background: var(--green-light); color: var(--green); }
+  .badge.gold { background: #fff3d0; color: #b87c00; }
+  .badge.red { background: #fdecea; color: var(--red); }
+  .badge.blue { background: #e8f0fe; color: #2563eb; }
+
+  .card-body { padding: 12px 16px 14px; }
+  .features { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .features li {
+    font-family: 'Tiro Bangla', serif;
+    font-size: 13.5px;
+    color: var(--text);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+  }
+  .features li::before {
+    content: '✓';
+    color: var(--green-mid);
+    font-weight: 800;
+    font-size: 13px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .features li.cross::before { content: '✗'; color: #ccc; }
+
+  /* BANNER AD VISUAL */
+  .banner-preview {
+    background: linear-gradient(90deg, #e8f5ee, #d0ede0);
+    border: 1.5px dashed #7ec8a0;
+    border-radius: 8px;
+    margin: 8px 0 0;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  /* INTERSTITIAL PREVIEW */
+  .interstitial-preview {
+    background: linear-gradient(135deg, #1a2a22, #2d3a32);
+    border-radius: 10px;
+    margin: 8px 0 0;
+    padding: 16px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .interstitial-preview::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 8px);
+  }
+  .int-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .int-ad-box {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 6px;
+    padding: 12px;
+    color: rgba(255,255,255,0.85);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .int-close {
+    position: absolute;
+    top: 8px; right: 10px;
+    color: rgba(255,255,255,0.4);
+    font-size: 11px;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 8px 16px;
+  }
+
+  /* COMBO */
+  .combo-card {
+    background: linear-gradient(135deg, #0d5c38, #1a7c4f);
+    border-radius: 16px;
+    margin: 0 16px;
+    padding: 20px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .combo-card::before {
+    content: '';
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+  }
+  .combo-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  .combo-card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .combo-card p {
+    font-family: 'Tiro Bangla', serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 14px;
+    line-height: 1.6;
+  }
+  .combo-prices {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .combo-old { font-size: 14px; color: rgba(255,255,255,0.5); text-decoration: line-through; }
+  .combo-new { font-size: 28px; font-weight: 800; color: #7de8b0; }
+  .combo-save {
+    background: rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  /* PAYMENT NOTE */
+  .payment-note {
+    background: var(--white);
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+    margin: 14px 16px;
+    padding: 16px;
+  }
+  .payment-note h4 {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pay-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--green-light);
+  }
+  .pay-row:last-child { border-bottom: none; }
+  .pay-icon { font-size: 20px; width: 28px; text-align: center; }
+  .pay-info { font-family: 'Tiro Bangla', serif; font-size: 13px; color: var(--text); }
+  .pay-info strong { font-family: 'Baloo Da 2', sans-serif; font-size: 12px; color: var(--green); }
+
+  /* FOOTER */
+  .footer {
+    background: var(--dark);
+    margin-top: 24px;
+    padding: 20px 16px;
+    text-align: center;
+    color: rgba(255,255,255,0.6);
+    font-family: 'Tiro Bangla', serif;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .footer strong { color: #7de8b0; font-family: 'Baloo Da 2', sans-serif; }
+  .footer .contact {
+    margin-top: 10px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  @media (min-width: 480px) {
+    .header h1 { font-size: 38px; }
+    .cards { max-width: 480px; margin: 0 auto; }
+    .section-title { max-width: 480px; margin: 0 auto; }
+    .combo-card, .payment-note, .intro { max-width: 480px; margin-left: auto; margin-right: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-badge">📱 Hello Kushmandi App</div>
+  <h1>বিজ্ঞাপন <span>প্রাইসিং</span><br>২০২৬</h1>
+  <p>কুশমন্ডি থানার সকল ব্যবসায়ীর জন্য বিশেষ অফার</p>
+  <div class="header-stats">
+    <div class="stat-chip"><span>১K+</span>ডাউনলোড</div>
+    <div class="stat-chip"><span>৪.৮⭐</span>রেটিং</div>
+    <div class="stat-chip"><span>৩৩</span>রিভিউ</div>
+  </div>
+</div>
+
+<!-- INTRO NOTE -->
+<div class="intro">
+  🌾 <strong>গ্রামীণ ব্যবসায়ীদের কথা মাথায় রেখে</strong> এই প্রাইসিং তৈরি করা হয়েছে। কম খরচে আপনার দোকান বা সার্ভিস হাজার মানুষের কাছে পৌঁছে দিন — শুধু Hello Kushmandi App-এর মাধ্যমে।
+</div>
+
+
+<!-- ===== SECTION 1: PAID LISTING ===== -->
+<div class="section-title">
+  <div class="icon">📋</div>
+  <div>
+    <h2>Paid Listing প্যাকেজ</h2>
+    <p>আপনার দোকান/সার্ভিস অ্যাপে লিস্ট করুন</p>
+  </div>
+</div>
+
+<div class="cards">
+
+  <!-- Free -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="plan-name">🆓 Basic Listing</div>
+        <div class="plan-sub">শুধু নাম ও নম্বর</div>
+        <span class="badge green">বর্তমানে FREE</span>
+      </div>
+      <div class="price-tag">
+        <div class="amount">₹০</div>
+        <div class="per">বিনামূল্যে</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <ul class="features">
+        <li>দোকানের নাম তালিকায় থাকবে</li>
+        <li>একটি ফোন নম্বর</li>
+        <li class="cross">ছবি বা লোগো নেই</li>
+        <li class="cross">Top Position নেই</li>
+        <li class="cross">WhatsApp বাটন নেই</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Silver -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="plan-name">🥈 Silver Listing</div>
+        <div class="plan-sub">ছোট দোকান / কারিগর</div>
+        <span class="badge green">সবচেয়ে সাশ্রয়ী</span>
+      </div>
+      <div class="price-tag">
+        <div class="amount">₹299</div>
+        <div class="per">/ বছর</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <ul class="features">
+        <li>দোকানের নাম ও ঠিকানা</li>
+        <li>১ টি ফোন নম্বর</li>
+        <li>দোকানের ১টি ছবি</li>
+        <li>ক্যাটাগরিতে উপরের দিকে দেখাবে</li>
+        <li class="cross">WhatsApp বাটন নেই</li>
+        <li class="cross">Featured Badge নেই</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Gold -->
+  <div class="card">
+    <div class="card-header gold">
+      <div>
+        <div class="plan-name">🥇 Gold Listing</div>
+        <div class="plan-sub">দোকান / ক্লিনিক / সার্ভিস</div>
+        <span class="badge gold">⭐ সবচেয়ে জনপ্রিয়</span>
+      </div>
+      <div class="price-tag">
+        <div class="old-price">₹999</div>
+        <div class="amount gold">₹599</div>
+        <div class="per">/ বছর</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <ul class="features">
+        <li>দোকানের নাম, ঠিকানা, বিবরণ</li>
+        <li>২টি ফোন নম্বর</li>
+        <li>১টি ছবি / লোগো</li>
+        <li>🟡 Gold Badge সহ Top Position</li>
+        <li>WhatsApp Direct বাটন</li>
+        <li>সময়সূচি / কাজের ঘণ্টা</li>
+        <li class="cross">Splash Screen Ad নেই</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Platinum -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="plan-name">💎 Platinum Listing</div>
+        <div class="plan-sub">হাসপাতাল / বড় দোকান / স্কুল</div>
+        <span class="badge red">👑 সর্বোচ্চ সুবিধা</span>
+      </div>
+      <div class="price-tag">
+        <div class="old-price">₹1999</div>
+        <div class="amount">₹999</div>
+        <div class="per">/ বছর</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <ul class="features">
+        <li>সব Gold সুবিধা + বেশি</li>
+        <li>অসীমিত ছবি ও বিবরণ</li>
+        <li>💎 Diamond Badge — সর্বোচ্চ Position</li>
+        <li>WhatsApp + Google Maps লিংক</li>
+        <li>লোকাল নিউজ সেকশনে ১টি পোস্ট</li>
+        <li>বার্ষিক রিপোর্ট — কতজন দেখল</li>
+      </ul>
+    </div>
+  </div>
+
+</div><!-- /cards -->
+
+
+<!-- ===== SECTION 2: BANNER ADS ===== -->
+<div class="section-title">
+  <div class="icon">🖼️</div>
+  <div>
+    <h2>Banner Advertisement</h2>
+    <p>অ্যাপের বিভিন্ন পেজে ব্যানার দেখানো</p>
+  </div>
+</div>
+
+<div class="cards">
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="plan-name">📌 Static Banner</div>
+        <div class="plan-sub">হোমপেজ নিচে ব্যানার</div>
+        <span class="badge green">প্রতিদিন দেখা যায়</span>
+      </div>
+      <div class="price-tag">
+        <div class="amount">₹199</div>
+        <div class="per">/ মাস</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="banner-preview">
+        <span>🏪 আপনার দোকানের নাম এখানে</span>
+        <span style="background:#1a7c4f;color:#fff;padding:3px 8px;border-radius:6px;font-size:10px;">📞 Call</span>
+      </div>
+      <ul class="features" style="margin-top:10px">
+        <li>হোমপেজে নিচে সবসময় দেখাবে</li>
+        <li>Click করলে সরাসরি কল যাবে</li>
+        <li>সাইজ: ৩২০×৫০ পিক্সেল</li>
+        <li class="cross">ফুল স্ক্রিন নয়</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header gold">
+      <div>
+        <div class="plan-name">🎯 Featured Banner</div>
+        <div class="plan-sub">ক্যাটাগরি পেজের উপরে</div>
+        <span class="badge gold">বেশি দেখা যায়</span>
+      </div>
+      <div class="price-tag">
+        <div class="amount gold">₹399</div>
+        <div class="per">/ মাস</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <ul class="features">
+        <li>নির্দিষ্ট ক্যাটাগরির একদম উপরে</li>
+        <li>বড় ব্যানার — ৩২০×১০০ পিক্সেল</li>
+        <li>ছবি + লোগো + কল বাটন</li>
+        <li>মাসে যতজন দেখল রিপোর্ট পাবেন</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="plan-name">🏠 Splash Screen Banner</div>
+        <div class="plan-sub">অ্যাপ খুলতেই দেখায়</div>
+        <span class="badge red">সর্বোচ্চ ভিজিবিলিটি 🔥</span>
+      </div>
+      <div class="price-tag">
+        <div class="old-price">₹1500</div>
+        <div class="amount">₹799</div>
+        <div class="per">/ মাস</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <ul class="features">
+        <li>অ্যাপ open করলেই ৩ সেকেন্ড দেখায়</li>
+        <li>ফুল স্ক্রিন বিজ্ঞাপন</li>
+        <li>প্রতিটি ইউজার প্রতিদিন দেখবে</li>
+        <li>মাসে মাত্র ১টি স্লট — এক্সক্লুসিভ</li>
+        <li>ছবি / লোগো / ফোন নম্বর সব থাকবে</li>
+      </ul>
+    </div>
+  </div>
+
+</div><!-- /cards -->
+
+
+<!-- ===== SECTION 3: INTERSTITIAL ADS ===== -->
+<div class="section-title">
+  <div class="icon">📲</div>
+  <div>
+    <h2>Interstitial Ad</h2>
+    <p>পেজ স্ক্রল করার পরে ফুলস্ক্রিন বিজ্ঞাপন</p>
+  </div>
+</div>
+
+<div class="cards">
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="plan-name">⚡ Pop-up Full Screen Ad</div>
+        <div class="plan-sub">পেজ বদলানোর সময় দেখায়</div>
+        <span class="badge blue">গ্যারান্টিড ভিউ</span>
+      </div>
+      <div class="price-tag">
+        <div class="amount gold">₹599</div>
+        <div class="per">/ মাস</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="interstitial-preview">
+        <div class="int-close">✕ skip</div>
+        <div class="int-label">Advertisement</div>
+        <div class="int-ad-box">🏥 আপনার দোকান / ক্লিনিকের বিজ্ঞাপন<br><span style="font-size:11px;opacity:0.7">কল করুন: 9932806426 </span></div>
+      </div>
+      <ul class="features" style="margin-top:10px">
+        <li>প্রতি ৩য় পেজ ভিজিটে দেখায়</li>
+        <li>ফুল স্ক্রিন — বেশিক্ষণ নজরে পড়ে</li>
+        <li>ছবি + টেক্সট + কল বাটন</li>
+        <li>দিনে ৫০০+ ভিউ সম্ভব</li>
+        <li class="cross">এক্সক্লুসিভ নয় (২–৩টি রোটেশন)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header gold">
+      <div>
+        <div class="plan-name">👑 Exclusive Interstitial</div>
+        <div class="plan-sub">শুধু আপনার বিজ্ঞাপন দেখাবে</div>
+        <span class="badge gold">মাসে ১টি স্লট মাত্র</span>
+      </div>
+      <div class="price-tag">
+        <div class="old-price">₹1999</div>
+        <div class="amount gold">₹999</div>
+        <div class="per">/ মাস</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <ul class="features">
+        <li>সব Interstitial স্লটে শুধু আপনারটি</li>
+        <li>অন্য কারো বিজ্ঞাপন দেখাবে না</li>
+        <li>ভিডিও / GIF সাপোর্ট</li>
+        <li>প্রতিদিন ৮০০–১৫০০ গ্যারান্টিড ভিউ</li>
+        <li>মাসিক ভিউ রিপোর্ট দেওয়া হবে</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- COMBO OFFER -->
+<div style="padding: 20px 0 6px;">
+<div class="combo-card">
+  <div class="combo-tag">🎁 BEST VALUE COMBO</div>
+  <h3>সবমিলিয়ে প্যাকেজ</h3>
+  <p>Gold Listing + Featured Banner + Pop-up Ad — তিনটি একসাথে নিলে বড় ছাড় পাবেন।</p>
+  <div class="combo-prices">
+    <span class="combo-old">₹1597</span>
+    <span class="combo-new">₹999</span>
+    <span class="combo-save">₹598 বাঁচবে!</span>
+  </div>
+  <div style="margin-top:12px;font-family:'Tiro Bangla',serif;font-size:12px;color:rgba(255,255,255,0.6)">
+    ✅ ১ বছর Listing + ১ মাস Banner + ১ মাস Pop-up Ad
+  </div>
+</div>
+</div>
+
+
+<!-- QUICK PRICE TABLE -->
+<div class="section-title">
+  <div class="icon">📊</div>
+  <div>
+    <h2>দ্রুত প্রাইস তালিকা</h2>
+    <p>এক নজরে সব প্যাকেজ</p>
+  </div>
+</div>
+
+<div style="padding: 0 16px; max-width: 480px; margin: 0 auto;">
+<div style="background:#fff;border-radius:14px;border:1.5px solid var(--border);overflow:hidden;">
+  <table style="width:100%;border-collapse:collapse;font-size:13px;">
+    <thead>
+      <tr style="background:var(--green);color:#fff;">
+        <th style="padding:10px 12px;text-align:left;font-weight:700;">প্যাকেজ</th>
+        <th style="padding:10px 8px;text-align:center;font-weight:700;">মূল্য</th>
+        <th style="padding:10px 8px;text-align:center;font-weight:700;">মেয়াদ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="border-bottom:1px solid var(--green-light);">
+        <td style="padding:9px 12px;">🥈 Silver Listing</td>
+        <td style="padding:9px 8px;text-align:center;font-weight:700;color:var(--green);">₹299</td>
+        <td style="padding:9px 8px;text-align:center;color:var(--muted);">১ বছর</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--green-light);background:#fffdf5;">
+        <td style="padding:9px 12px;">🥇 Gold Listing</td>
+        <td style="padding:9px 8px;text-align:center;font-weight:700;color:var(--gold);">₹599</td>
+        <td style="padding:9px 8px;text-align:center;color:var(--muted);">১ বছর</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--green-light);">
+        <td style="padding:9px 12px;">💎 Platinum Listing</td>
+        <td style="padding:9px 8px;text-align:center;font-weight:700;color:var(--green);">₹999</td>
+        <td style="padding:9px 8px;text-align:center;color:var(--muted);">১ বছর</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--green-light);background:#fffdf5;">
+        <td style="padding:9px 12px;">📌 Static Banner</td>
+        <td style="padding:9px 8px;text-align:center;font-weight:700;color:var(--green);">₹199</td>
+        <td style="padding:9px 8px;text-align:center;color:var(--muted);">১ মাস</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--green-light);">
+        <td style="padding:9px 12px;">🎯 Featured Banner</td>
+        <td style="padding:9px 8px;text-align:center;font-weight:700;color:var(--gold);">₹399</td>
+        <td style="padding:9px 8px;text-align:center;color:var(--muted);">১ মাস</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--green-light);background:#fffdf5;">
+        <td style="padding:9px 12px;">🏠 Splash Screen</td>
+        <td style="padding:9px 8px;text-align:center;font-weight:700;color:var(--red);">₹799</td>
+        <td style="padding:9px 8px;text-align:center;color:var(--muted);">১ মাস</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--green-light);">
+        <td style="padding:9px 12px;">⚡ Pop-up Ad</td>
+        <td style="padding:9px 8px;text-align:center;font-weight:700;color:var(--gold);">₹599</td>
+        <td style="padding:9px 8px;text-align:center;color:var(--muted);">১ মাস</td>
+      </tr>
+      <tr style="background:#fffdf5;">
+        <td style="padding:9px 12px;">👑 Exclusive Pop-up</td>
+        <td style="padding:9px 8px;text-align:center;font-weight:700;color:var(--gold);">₹999</td>
+        <td style="padding:9px 8px;text-align:center;color:var(--muted);">১ মাস</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</div>
+
+
+<!-- PAYMENT INFO -->
+<div class="payment-note" style="margin-top:16px;">
+  <h4>💳 পেমেন্ট পদ্ধতি</h4>
+  <div class="pay-row">
+    <div class="pay-icon">📱</div>
+    <div class="pay-info">UPI / Google Pay / PhonePe<br><strong>যেকোনো UPI অ্যাপে পাঠানো যাবে</strong></div>
+  </div>
+  <div class="pay-row">
+    <div class="pay-icon">🏦</div>
+    <div class="pay-info">Bank Transfer (NEFT/IMPS)<br><strong>অ্যাকাউন্ট নম্বর যোগাযোগ করলে দেওয়া হবে</strong></div>
+  </div>
+  <div class="pay-row">
+    <div class="pay-icon">💵</div>
+    <div class="pay-info">সরাসরি নগদ<br><strong>কুশমন্ডিতে সরাসরি দেখা করে দেওয়া যাবে</strong></div>
+  </div>
+</div>
+
+
+<!-- FOOTER -->
+<div class="footer">
+  <strong>Hello Kushmandi</strong> — কুশমন্ডির ডিজিটাল পরিচয়<br>
+  আপনার ব্যবসা এগিয়ে নিয়ে যান, আমরা আছি আপনার পাশে 🌿
+  <div class="contact">
+    📧 malinsarkar3@gmail.com &nbsp;|&nbsp; 🌐 sarkardev.in<br>
+    © 2026 Hello Kushmandi by Malin Sarkar
+  </div>
+</div>
+
+</body>
+</html>
